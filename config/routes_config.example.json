@@ -1,0 +1,20 @@
+{
+  "routes": [
+    {
+      "name": "billing_support",
+      "utterances": ["How do I pay?", "Invoice request", "Update credit card", "Refund status"],
+      "target_agent": "BillingAgent"
+    },
+    {
+      "name": "technical_support",
+      "utterances": ["App crashed", "Login failed", "Bug report", "API timeout"],
+      "target_agent": "TechSupportAgent"
+    },
+    {
+      "name": "general_inquiry",
+      "utterances": ["Pricing plans", "Enterprise features", "Contact sales"],
+      "target_agent": "SalesAgent"
+    }
+  ],
+  "similarity_threshold": 0.75
+}
