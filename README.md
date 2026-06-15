@@ -21,10 +21,12 @@ Instead of calling an LLM, this system uses a Local Vector Database and Lightwei
 
 ```mermaid
 graph TD
-    A[User Query Enters] --> B{Semantic Router Engine}
-    B -->|Calculate Cosine Similarity| C{Score > Threshold?}
-    C -->|Yes, High Score| D[Route to Specific Agent / API]
-    C -->|No, Low Score| E[Fallback to LLM Agent for Complex Reasoning]
-    D --> F[Action: ERP Webhook / DB Update]
-    E --> G[Dynamic LLM Response]
-
+    A[User Query] --> B{Semantic Router}
+    B -->|Cosine Similarity| C{Score > Threshold?}
+    C -->|Yes| D[Route to Agent]
+    C -->|No| E[Fallback to LLM]
+    D --> F[ERP/DB Action]
+    E --> G[LLM Response]
+    
+    style B fill:#f9f,stroke:#333,stroke-width:2px
+    style C fill:#bbf,stroke:#333,stroke-width:2px
